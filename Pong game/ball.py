@@ -1,5 +1,5 @@
 from turtle import Turtle
-import random 
+
 ALIGNMENT = "center"
 FONT = ("Arial" , 16 , "normal")
 
@@ -31,8 +31,5 @@ class Ball(Turtle):
         self.x_bounce()
         self.move_speed = 0.1
 
-    def game_over(self):
-        # self.home()
-        self.goto(0,0)
-        self.write("Game over." , align = ALIGNMENT , font = FONT)
+
 
