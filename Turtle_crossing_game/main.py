@@ -16,13 +16,10 @@ finish.color("Black")
 finish.clear()
 level = ScoreBoard((-260 ,250))
 
-
-
-
 screen.listen()
 
 screen.onkey( player.go_up , "Up" )
-
+screen.onkey( player.go_up , "w" )
 
 game_is_on=True
 
@@ -33,21 +30,16 @@ while game_is_on:
     car_manager.create_cars()
     car_manager.move_cars()
     
-
-    #detect collison with car
     for car in car_manager.all_cars:
 
         if car.distance(player) < 20:
             finish.game_over()
             game_is_on=False
 
-    #detect if player reaches finish line
     if player.ycor() > 270 :
         player.goto(0 , -275)
         level.increase_level()
         car_manager.level_up()
         
-
-
 
 screen.exitonclick()
