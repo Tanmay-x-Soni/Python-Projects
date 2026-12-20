@@ -2,6 +2,18 @@ from tkinter import *
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 
 # ---------------------------- SAVE PASSWORD ------------------------------- #
+def save_data():
+    get_web = website_input.get()
+    get_email = email_input.get()
+    get_password = password_input.get()
+
+
+
+    with open("PROJECTS_PY\Password_Manager\data.txt" , mode="a") as data:
+        data.write(f"\n{get_web} | {get_email} | {get_password} ")
+        website_input.delete(0, END)
+        password_input.delete(0, END)
+
 
 # ---------------------------- UI SETUP ------------------------------- #
 
@@ -19,13 +31,14 @@ website.grid(column=0 , row=1)
 
 website_input = Entry(width= 53)
 website_input.grid(column=1 , row=1 , columnspan=2)
+website_input.focus()
 
 email = Label(text = "Email/Username:", font = ('Arial' , 10))
 email.grid(column=0 , row=2)
 
 email_input = Entry(width= 53)
 email_input.grid(column=1 , row=2 , columnspan=2)
-
+email_input.insert(0 , "Mayyy@gmail.com")
 
 password = Label(text = "Password:", font = ('Arial' , 10))
 password.grid(column=0 , row=3)
@@ -36,7 +49,7 @@ password_input.grid(column=1, row=3, sticky="w")
 generate_password = Button(text="Generate Password" , width=16)
 generate_password.grid(column=2, row=3, sticky="w")
 
-add = Button(text="Add" ,font = ("Arial" , 10 ) , width=40 ,highlightthickness=0)
+add = Button(text="Add" ,font = ("Arial" , 10 ) , width=40 ,highlightthickness=0 ,command=save_data)
 add.grid(column=1 , row = 4 , columnspan=2)
 
 
