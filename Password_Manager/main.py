@@ -1,4 +1,5 @@
 from tkinter import *
+from tkinter import messagebox
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 
 # ---------------------------- SAVE PASSWORD ------------------------------- #
@@ -7,12 +8,20 @@ def save_data():
     get_email = email_input.get()
     get_password = password_input.get()
 
+    if  len(get_web)<1 or len(get_email)<1 or len(get_password) <1:
+        messagebox.showinfo(title="Oops!" , message="Please fill in all the fields!!")
+    else:
+        is_ok = messagebox.askokcancel(title=get_web, message = f"These are the details entered : \n Email : {get_email} \n Password : {get_password} \n Is it ok to save?")
 
+        if is_ok:
+            with open("PROJECTS_PY\Password_Manager\data.txt" , mode="a") as data:
+                data.write(f"\n{get_web} | {get_email} | {get_password} ")
+                messagebox.showinfo(title="Success!" , message="Data endered successfully")
+                website_input.delete(0, END)
+                password_input.delete(0, END)
 
-    with open("PROJECTS_PY\Password_Manager\data.txt" , mode="a") as data:
-        data.write(f"\n{get_web} | {get_email} | {get_password} ")
-        website_input.delete(0, END)
-        password_input.delete(0, END)
+    
+    
 
 
 # ---------------------------- UI SETUP ------------------------------- #
