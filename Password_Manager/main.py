@@ -2,6 +2,12 @@ from tkinter import *
 from tkinter import messagebox
 from random import choice,randint ,shuffle
 import pyperclip
+from pathlib import Path
+BASE_DIR = Path(__file__).parent
+
+
+
+
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 def generate_password():
     password_input.delete(0, END)
@@ -36,8 +42,8 @@ def save_data():
         is_ok = messagebox.askokcancel(title=get_web, message = f"These are the details entered : \n Email : {get_email} \n Password : {get_password} \n Is it ok to save?")
 
         if is_ok:
-            with open("PROJECTS_PY\Password_Manager\data.txt" , mode="a") as data:
-                data.write(f"\n{get_web} | {get_email} | {get_password} ")
+            with open(BASE_DIR / "data.txt", mode="a") as data:
+                data.write(f"\n{get_web} | {get_email} | {get_password}")
                 messagebox.showinfo(title="Success!" , message="Data endered successfully")
                 website_input.delete(0, END)
                 password_input.delete(0, END)
@@ -48,7 +54,7 @@ window.title("Password Manager")
 window.config(padx = 50 , pady = 50)
 
 canvas = Canvas( height=200  , width = 200 )
-logo_img = PhotoImage(file = "PROJECTS_PY/Password_Manager/logo.png")
+logo_img = PhotoImage(file=BASE_DIR / "logo.png")
 canvas.create_image(100 , 100 , image=logo_img)
 canvas.grid(column=1 , row=0)
 
