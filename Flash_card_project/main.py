@@ -8,18 +8,32 @@ timer = None
 
 BASE_DIR = Path(__file__).parent
 
-data = pandas.read_csv(BASE_DIR/"data/french_words.csv")
-words_to_learn = data.to_dict(orient="records")
 current_card = {}
+words_to_learn = {}
+
+try:
+    data = pandas.read_csv(BASE_DIR/"data/words_to_learn.csv")
+except FileNotFoundError:
+    original_data = pandas.read_csv(BASE_DIR/"data/french_words.csv")
+    words_to_learn = original_data.to_dict(orient="records")
+else:
+    words_to_learn = data.to_dict(orient="records")
+
 
 def next_card():
-    global current_card , flip_timer
+    global current_card , flip_timer,learned_words
     window.after_cancel(flip_timer)
     current_card = random.choice(words_to_learn)
     flash_card.itemconfig(card_title , text="French" , fill="black")
     flash_card.itemconfig(card_word,text=current_card["French"] , fill = "black")
     flash_card.itemconfig(card_background,image=card_front_img)
     flip_timer = window.after(3000 , func=flip_card)
+    
+def is_known():
+    words_to_learn.remove(current_card)
+    data = pandas.DataFrame(words_to_learn)
+    data.to_csv(BASE_DIR/"data/words_to_learn.csv" , index =False)
+    next_card()
 
 def flip_card():
     flash_card.itemconfig(card_background , image= card_back_img)
@@ -49,7 +63,7 @@ cross_button = Button(image=cross , highlightthickness=0 ,bg=BACKGROUND_COLOR , 
 cross_button.grid(column=0 , row=1 )
 
 tick = PhotoImage(file=BASE_DIR/"images/right.png")
-right_tick = Button(image=tick , highlightthickness=0, command=next_card)
+right_tick = Button(image=tick , highlightthickness=0, command=is_known)
 right_tick.grid(column=1 , row=1 )
 
 
