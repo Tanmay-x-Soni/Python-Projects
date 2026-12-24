@@ -1,5 +1,4 @@
 from tkinter import *
-from tkinter import messagebox
 import random
 from pathlib import Path
 import pandas
@@ -21,7 +20,7 @@ else:
 
 
 def next_card():
-    global current_card , flip_timer,learned_words
+    global current_card , flip_timer
     window.after_cancel(flip_timer)
     current_card = random.choice(words_to_learn)
     flash_card.itemconfig(card_title , text="French" , fill="black")
@@ -31,15 +30,20 @@ def next_card():
     
 def is_known():
     words_to_learn.remove(current_card)
+
     data = pandas.DataFrame(words_to_learn)
-    data.to_csv(BASE_DIR/"data/words_to_learn.csv" , index =False)
+    data.to_csv(BASE_DIR/"data/words_to_learn.csv", index=False)
+
+    if len(words_to_learn) == 0:
+        messagebox.showinfo("Congratulations!", "You learned all the words!")
+        return
+
     next_card()
 
 def flip_card():
     flash_card.itemconfig(card_background , image= card_back_img)
     flash_card.itemconfig(card_title , text="English" , fill="white")
-    flash_card.itemconfig(card_word , text = current_card["English"] , fill = "white")
-
+    flash_card.itemconfig(card_word , text = current_card["English"] , fill = "white")  
 
 window = Tk()
 window.title("Flashy")
@@ -51,8 +55,8 @@ card_front_img = PhotoImage(file=BASE_DIR/"images/card_front.png")
 card_back_img = PhotoImage(file=BASE_DIR/"images/card_back.png")
 card_background = flash_card.create_image(400 ,263 ,image = card_front_img)
 
-card_title = flash_card.create_text(400 , 150 ,text="French" , font=('Ariel' , 40 , 'italic'))
-card_word= flash_card.create_text(400 , 263 ,text="" , font=('Ariel' , 60 , 'bold'))
+card_title = flash_card.create_text(400 , 150 ,text="French" , font=('Arial' , 40 , 'italic'))
+card_word= flash_card.create_text(400 , 263 ,text="" , font=('Arial' , 60 , 'bold'))
 
 flash_card.config(bg=BACKGROUND_COLOR , highlightthickness=0)
 flash_card.grid(column=0 , row=0 , columnspan=2) 
