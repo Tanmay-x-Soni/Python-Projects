@@ -3,6 +3,7 @@ from tkinter import messagebox
 from random import choice,randint ,shuffle
 import pyperclip
 from pathlib import Path
+import json
 BASE_DIR = Path(__file__).parent
 
 
@@ -36,14 +37,19 @@ def save_data():
     get_email = email_input.get()
     get_password = password_input.get()
 
+    new_data = {get_web : {
+        "email": get_email,
+        "password": get_password
+    }}
+
     if  len(get_web)<1 or len(get_email)<1 or len(get_password) <1:
         messagebox.showinfo(title="Oops!" , message="Please fill in all the fields!!")
     else:
         is_ok = messagebox.askokcancel(title=get_web, message = f"These are the details entered : \n Email : {get_email} \n Password : {get_password} \n Is it ok to save?")
 
         if is_ok:
-            with open(BASE_DIR / "data.txt", mode="a") as data:
-                data.write(f"\n{get_web} | {get_email} | {get_password}")
+            with open(BASE_DIR / "data.json", mode="w") as data_file:
+                json.dump(new_data , data_file , indent = 4)
                 messagebox.showinfo(title="Success!" , message="Data endered successfully")
                 website_input.delete(0, END)
                 password_input.delete(0, END)
