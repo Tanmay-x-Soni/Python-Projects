@@ -1,104 +1,71 @@
 # 🔐 Password Manager
 
-A simple desktop Password Manager built using Python and Tkinter. This application allows users to generate random passwords, copy them to the clipboard, and save website login details locally.
+A simple desktop Password Manager built using **Python and Tkinter**. It allows users to generate strong passwords, save website credentials in a JSON file, and search for previously saved account details.
 
 ## ✨ Features
 
-- **Graphical User Interface:** Built using Tkinter.
-- **Password Generator:** Generates random passwords containing letters, numbers and symbols.
-- **Clipboard Integration:** Automatically copies generated passwords using Pyperclip.
+- **Password Generator:** Generates random passwords containing letters, numbers, and symbols.
+- **Clipboard Integration:** Automatically copies generated passwords to the clipboard.
+- **Save Credentials:** Stores website names, email addresses/usernames, and passwords in a JSON file.
+- **Search Functionality:** Searches for saved credentials using the website name.
 - **Input Validation:** Checks that all fields are filled before saving.
-- **Confirmation Dialog:** Asks for confirmation before saving password details.
-- **Local Storage:** Saves website names, email/username and passwords in a text file.
-- **Append Mode:** Preserves previously saved entries when adding new ones.
+- **Confirmation Dialog:** Asks for confirmation before storing credentials.
+- **JSON Data Storage:** Uses Python's JSON module to read and update stored information.
 
 ## 🛠️ Technologies Used
 
 - Python
-- Tkinter
-- Random
-- Pyperclip
-- File Handling
+- Tkinter – GUI development
+- JSON – Data storage
+- Pathlib – File path management
+- Pyperclip – Clipboard integration
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 Password_Manager/
 │
 ├── main.py
 ├── logo.png
+├── data.json          # Generated locally
 ├── README.md
 └── .gitignore
 ```
 
-The `data.txt` file is generated locally when passwords are saved and is intentionally excluded from version control.
+## 🚀 How to Run
 
-## ⚙️ Requirements
+1. Clone or download this repository.
+2. Install the required external package:
 
-- Python 3.x
-- Pyperclip library
+   ```bash
+   pip install pyperclip
+   ```
 
-Install Pyperclip:
+3. Run the application:
 
-```bash
-pip install pyperclip
-```
+   ```bash
+   python main.py
+   ```
 
-Tkinter is included with most standard Python installations.
+4. Enter a website, email/username, and password.
+5. Generate a password or enter your own.
+6. Click **Add** to save the credentials.
+7. Enter a website name and click **Search** to retrieve saved credentials.
 
-## ▶️ How to Run
+## 📚 What I Learned
 
-1. Clone the repository:
+Through this project, I practised:
 
-```bash
-git clone <your-repository-url>
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd Password_Manager
-```
-
-3. Install the required library:
-
-```bash
-pip install pyperclip
-```
-
-4. Run the application:
-
-```bash
-python main.py
-```
-
-## 📖 How to Use
-
-1. Enter the website name.
-2. Enter your email or username.
-3. Enter a password manually or click **Generate Password**.
-4. Generated passwords are automatically copied to your clipboard.
-5. Click **Add** to save the details.
-6. Confirm the details in the popup window.
-7. Your information is appended to the local `data.txt` file.
-
-## 📚 Concepts Practiced
-
-- Tkinter GUI development
-- Widgets and geometry management using `grid()`
-- Python functions
-- List comprehension
-- Random password generation
-- Clipboard integration
-- File handling and append mode
-- Input validation
-- Messagebox dialogs
-- Python modules and imports
+- Building desktop applications with Tkinter.
+- Working with functions and event-driven programming.
+- Reading, writing, and updating JSON files.
+- Handling files and paths using `pathlib`.
+- Generating random passwords using Python's `random` module.
+- Using message boxes for user interaction.
+- Integrating external Python packages.
 
 ## ⚠️ Security Note
 
-This project is an educational exercise. Passwords are currently stored in plain text without encryption. It is not intended for storing real account credentials.
+This is a learning project. Credentials are currently stored in plain text in a local JSON file. It is not intended for storing real or sensitive passwords.
 
----
-
-**Built as part of my Python learning journey through the 100 Days of Code: The Complete Python Pro Bootcamp by Dr. Angela Yu.**
+The actual `data.json` file is excluded from version control to prevent accidental exposure of personal credentials.
