@@ -48,15 +48,19 @@ def save_data():
         is_ok = messagebox.askokcancel(title=get_web, message = f"These are the details entered : \n Email : {get_email} \n Password : {get_password} \n Is it ok to save?")
 
         if is_ok:
-
-            with open(BASE_DIR/"data.json" , mode="r") as data_file:
-                data = json.load(data_file)
+            try:
+                with open(BASE_DIR/"data.json" , mode="r") as data_file:
+                    data = json.load(data_file)
+            except FileNotFoundError:
+                with open(BASE_DIR / "data.json", mode="w") as data_file:
+                    json.dump(new_data , data_file , indent = 4)  
+            else:
                 # Updating json
                 data.update(new_data)
-
-            with open(BASE_DIR / "data.json", mode="w") as data_file:
-                json.dump(data , data_file , indent = 4)
                 
+                with open(BASE_DIR / "data.json", mode="w") as data_file:
+                    json.dump(data , data_file , indent = 4)
+            finally:
                 messagebox.showinfo(title="Success!" , message="Data endered successfully")
                 website_input.delete(0, END)
                 password_input.delete(0, END)
