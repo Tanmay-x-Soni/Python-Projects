@@ -6,9 +6,6 @@ from pathlib import Path
 import json
 BASE_DIR = Path(__file__).parent
 
-
-
-
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 def generate_password():
     password_input.delete(0, END)
@@ -57,13 +54,33 @@ def save_data():
             else:
                 # Updating json
                 data.update(new_data)
-                
+
                 with open(BASE_DIR / "data.json", mode="w") as data_file:
                     json.dump(data , data_file , indent = 4)
             finally:
                 messagebox.showinfo(title="Success!" , message="Data endered successfully")
                 website_input.delete(0, END)
                 password_input.delete(0, END)
+
+# ---------------------------- FIND PASSWORD ------------------------------- #
+
+def find_password():
+    website= website_input.get()
+    try:
+        with open(BASE_DIR/"data.json" , mode="r") as data_file:
+            data = json.load(data_file)
+    except FileNotFoundError:
+        messagebox.showinfo(title="Error" , message="No data file found.")
+    else:
+        if website in data:
+            email = data[website]["email"]
+            password = data[website]["password"]
+            messagebox.showinfo(title= website , message=f"Email : {email} \nPassword : {password}")
+        else:
+            messagebox.showinfo(title="Error" , message=f"No details for {website} exists.")
+
+            
+
 
 # ---------------------------- UI SETUP ------------------------------- #
 window = Tk()
@@ -78,9 +95,12 @@ canvas.grid(column=1 , row=0)
 website = Label(text = "Website:", font = ('Arial' , 10))
 website.grid(column=0 , row=1)
 
-website_input = Entry(width= 53)
-website_input.grid(column=1 , row=1 , columnspan=2)
+website_input = Entry(width= 32 )
+website_input.grid(column=1 , row=1  , sticky="w")
 website_input.focus()
+
+search = Button(text="Search" , width=16 , foreground="white" ,background="blue" , command=find_password)
+search.grid(column=2 , row=1)
 
 email = Label(text = "Email/Username:", font = ('Arial' , 10))
 email.grid(column=0 , row=2)
