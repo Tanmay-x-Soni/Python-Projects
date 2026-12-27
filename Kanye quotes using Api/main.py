@@ -1,13 +1,15 @@
 from tkinter import *
 from pathlib import Path
+import requests
 BASE_DIR = Path(__file__).parent
 
 def get_quote():
-    pass
+    response = requests.get(url="https://api.kanye.rest")
+    response.raise_for_status()
+    data = response.json()
+    quote = data["quote"]
+    canvas.itemconfig(quote_text , text=quote)
     
-
-
-
 window = Tk()
 window.title("Kanye Says...")
 window.config(padx=50, pady=50)
