@@ -3,9 +3,10 @@ from random import choice ,randint
 import pandas
 import datetime as dt
 import smtplib
+import os
 BASE_DIR = Path(__file__).parent
-MY_EMAIL = "sonitanmey@gmail.com"
-PASSWORD = "dwlqakerfcuznmlj"
+MY_EMAIL = os.environ["EMAIL"]
+PASSWORD = os.environ["EMAIL_PASSWORD"]
 
 
 now = dt.datetime.now()
@@ -13,12 +14,8 @@ today_day = now.day
 today_month = now.month
 today = (today_month , today_day)
 
-
 data = pandas.read_csv(BASE_DIR/"birthdays.csv")
 birthday_data = {(data_row.month , data_row.day) : data_row for (index , data_row) in data.iterrows()}
-
-
-# 2. Check if today matches a birthday in the birthdays.csv
 
 if today in birthday_data:
     birthday_person = birthday_data[today]
@@ -35,4 +32,3 @@ if today in birthday_data:
             to_addrs=birthday_person.email,
             msg=f"Subject:Happy Birthday! \n\n{contents}"
         )
-# 4. Send the letter generated in step 3 to that person's email address.
