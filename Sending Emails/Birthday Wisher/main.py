@@ -1,5 +1,5 @@
 from pathlib import Path
-from random import choice ,randint
+from random import randint
 import pandas
 import datetime as dt
 import smtplib
@@ -19,7 +19,7 @@ birthday_data = {(data_row.month , data_row.day) : data_row for (index , data_ro
 
 if today in birthday_data:
     birthday_person = birthday_data[today]
-    file_path = f"letter_templates/letter_{randint(1 ,3)}.txt"
+    file_path = f"{BASE_DIR}/letter_templates/letter_{randint(1 ,3)}.txt"
     with open(BASE_DIR/file_path , "r") as letter:
         letter_data= letter.read()
         contents = letter_data.replace("[NAME]" , birthday_person["name"])
@@ -30,5 +30,5 @@ if today in birthday_data:
         connection.sendmail(
             from_addr=MY_EMAIL , 
             to_addrs=birthday_person.email,
-            msg=f"Subject:Happy Birthday! \n\n{contents}"
+            msg=f"Subject: Happy Birthday!\n\n{contents}"
         )
