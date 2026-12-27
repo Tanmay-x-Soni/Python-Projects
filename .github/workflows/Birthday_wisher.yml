@@ -1,0 +1,33 @@
+
+name: Birthday Wisher
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "30 3 * * *"
+
+jobs:
+  send-birthday-wishes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Run Birthday Wisher
+        working-directory: Sending Emails/Birthday Wisher
+        env:
+          EMAIL: ${{ secrets.EMAIL }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: python main.py
